@@ -1,0 +1,18 @@
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.2.7
+    command: redpanda start --mode dev-container --smp 1 --memory 512M --kafka-addr 0.0.0.0:9092 --advertise-kafka-addr localhost:9092
+    ports: ["9092:9092"]
+  redis:
+    image: redis:7.4-alpine
+    ports: ["6379:6379"]
+  minio:
+    image: docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin   # local uniquement
+    ports: ["9000:9000", "9001:9001"]
+    volumes: ["lake:/data"]
+volumes:
+  lake:
