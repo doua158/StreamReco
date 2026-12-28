@@ -21,6 +21,7 @@ services:
     ports: ["8000:8000"]
     environment:
       REDIS_HOST: redis
+      TMDB_KEY: ${TMDB_KEY:-}
     depends_on: [redis]
     volumes:
       - ./models:/srv/models:ro

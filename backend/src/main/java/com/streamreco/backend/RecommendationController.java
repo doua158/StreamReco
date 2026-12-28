@@ -14,7 +14,9 @@ import java.util.List;
 @RestController
 public class RecommendationController {
 
-    record Recommendations(int user_id, List<String> films) {}
+    record Film(int id, String titre, List<String> genres, Double note, String affiche) {}
+
+    record Recommendations(int user_id, List<Film> films) {}
 
     private final RestClient fastApi;
 

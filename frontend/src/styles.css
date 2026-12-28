@@ -1,1 +1,80 @@
-/* You can add global styles to this file, and also import other style files */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+.page {
+  --fond: #0e0b22; --panneau: #191536; --bord: #332c5e; --texte: #eeecff; --doux: #a9a4cc;
+  --rose: #ff3d7f;
+  display: flex; min-height: 100vh; background: var(--fond); color: var(--texte);
+}
+.page.clair { --fond: #f6f4ff; --panneau: #ffffff; --bord: #d9d4f2; --texte: #1c1838; --doux: #625d85; }
+em { font-style: normal; color: var(--rose); }
+button, input {
+  font: inherit; color: inherit; background: var(--panneau);
+  border: 1px solid var(--bord); border-radius: 10px; padding: 8px 14px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--rose); }
+button:disabled { opacity: 0.4; cursor: default; }
+button.actif { background: var(--rose); border-color: var(--rose); color: #fff; }
+aside {
+  width: 190px; flex: none; padding: 20px 14px; display: flex; flex-direction: column; gap: 10px;
+  background: linear-gradient(180deg, var(--panneau), var(--fond)); border-right: 1px solid var(--bord);
+}
+.logo { display: flex; gap: 8px; margin-bottom: 18px; font-size: 1.15rem; }
+.logo > span { color: var(--rose); }
+aside button { text-align: left; }
+.recherche { display: flex; flex-direction: column; gap: 4px; color: var(--doux); }
+.recherche input { width: 100%; color: var(--texte); }
+.theme { margin-top: auto; }
+main { flex: 1; min-width: 0; padding: 0 28px 24px; }
+header {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin: 0 -28px; padding: 26px 28px;
+  background: radial-gradient(circle at 85% 20%, #7b2ff766, transparent 55%);
+}
+h1 { margin: 0; font-size: 2.6rem; }
+header p { margin: 4px 0 0; color: var(--doux); }
+.decor { font-size: 3.6rem; }
+.barre, .choix, .filtres, .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.barre { justify-content: space-between; margin: 10px 0 16px; }
+.choix input { width: 90px; text-align: center; }
+.filtres button { padding: 4px 14px; border-radius: 99px; font-size: 0.85rem; }
+h2 { border-left: 4px solid var(--rose); padding-left: 10px; font-size: 1.15rem; }
+.erreur { color: #ff6b6b; }
+.grille {
+  list-style: none; padding: 0; display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+}
+.carte {
+  display: flex; flex-direction: column; background: var(--panneau);
+  border: 2px solid var(--bord); border-radius: 14px; overflow: hidden; transition: transform 0.2s;
+}
+.carte:hover { transform: translateY(-4px); }
+.carte.nouveau { border-color: #3ee6a0; animation: apparaitre 0.6s ease-out; }
+.affiche {
+  position: relative; aspect-ratio: 2 / 3; display: flex; align-items: flex-end; color: #fff;
+  background: linear-gradient(160deg, hsl(var(--teinte) 65% 45%), hsl(calc(var(--teinte) + 60) 60% 18%));
+}
+.affiche img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.texte {
+  position: relative; width: 100%; padding: 40px 12px 10px; display: flex; flex-direction: column;
+  background: linear-gradient(transparent, #000d);
+}
+.note { color: #ffd24a; }
+.rang, .badge { position: absolute; top: 8px; z-index: 1; border-radius: 8px; font-weight: 700; }
+.rang { left: 8px; background: #000a; padding: 2px 10px; }
+.badge { right: 8px; background: #3ee6a0; color: #062b16; padding: 3px 9px; font-size: 0.75rem; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px 10px 0; }
+.etiquettes span { border: 1px solid var(--bord); border-radius: 99px; padding: 1px 8px; font-size: 0.72rem; }
+.actions { justify-content: space-between; margin-top: auto; padding: 10px; }
+.actions button { padding: 4px 8px; }
+.lecture {
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--rose); color: #fff; text-decoration: none;
+}
+footer { margin-top: 20px; color: var(--doux); font-size: 0.75rem; }
+@keyframes apparaitre { from { opacity: 0; transform: scale(0.9); } }
+@media (max-width: 700px) {
+  .page { flex-direction: column; }
+  aside { width: 100%; }
+  .decor { display: none; }
+}
