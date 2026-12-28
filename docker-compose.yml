@@ -14,5 +14,23 @@ services:
       MINIO_ROOT_PASSWORD: minioadmin   # local uniquement
     ports: ["9000:9000", "9001:9001"]
     volumes: ["lake:/data"]
+  api:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    ports: ["8000:8000"]
+    volumes:
+      - ./models:/srv/models:ro
+      - ./ml-latest-small.zip:/srv/ml-latest-small.zip:ro
+  backend:
+    build: ./backend
+    environment:
+      FASTAPI_URL: http://api:8000
+    ports: ["8080:8080"]
+    depends_on: [api]
+  web:
+    build: ./frontend
+    ports: ["4200:80"]
+    depends_on: [backend]
 volumes:
   lake:

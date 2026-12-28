@@ -1,5 +1,6 @@
 package com.streamreco.backend;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +16,11 @@ public class RecommendationController {
 
     record Recommendations(int user_id, List<String> films) {}
 
-    private final RestClient fastApi = RestClient.create("http://localhost:8000");
+    private final RestClient fastApi;
+
+    public RecommendationController(@Value("${fastapi.url:http://localhost:8000}") String url) {
+        this.fastApi = RestClient.create(url);
+    }
 
     @GetMapping("/api/recommendations/{userId}")
     public Recommendations recommendations(@PathVariable int userId) {
