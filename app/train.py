@@ -109,13 +109,13 @@ def main():
     liked, seen = matrix(events, users, movies)
     scores = collaborative(liked, alpha) if model > base else popularity(liked)
     ids = list(movies)
-    recs = {u: [ids[m] for m in top(scores[i:i + 1], seen[i:i + 1])[0]] for u, i in users.items()}
+    recs = {u: [ids[m] for m in top(scores[i:i + 1], seen[i:i + 1], k=50)[0]] for u, i in users.items()}
     os.makedirs("models", exist_ok=True)
     with open("models/recs.json", "w") as f:
         json.dump(recs, f)
     names = titles()
     print("\n10 films pour l'utilisateur", next(iter(users)))
-    for movie in recs[next(iter(users))]:
+    for movie in recs[next(iter(users))][:10]:
         print(" -", names.get(movie, movie))
 
 

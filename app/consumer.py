@@ -30,7 +30,8 @@ def main():
             cache.ltrim(f"{key}:recent", 0, 19)
             for genre in liked_genres(e):
                 cache.zincrby(f"{key}:genres", 1, genre)
-            batch.append(e)
+            if not e.get("demo"):
+                batch.append(e)
         if batch and (len(batch) >= BATCH or time.time() - last > 10):
             data = to_jsonl(batch)
             name = f"clicks/{time.strftime('%Y-%m-%d')}/{uuid.uuid4().hex}.jsonl"
