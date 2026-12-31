@@ -38,6 +38,33 @@
       </button>
     </section>
 
+    @if (vedette(); as film) {
+      <section class="vedette" [style.--teinte]="film.teinte" aria-label="Film à la une">
+        @if (film.affiche) {
+          <img class="fond" [src]="film.affiche" alt="" />
+          <img class="pochette" [src]="film.affiche" alt="" />
+        }
+        <div>
+          <span class="surtitre">N° 1 pour toi</span>
+          <h3>{{ film.titre }}</h3>
+          <p>
+            {{ film.annee }}
+            @if (film.note) {
+              · <span class="note">★ {{ film.note }} / 5</span>
+            }
+            · {{ film.genres.join(', ') }}
+          </p>
+          <div class="boutons">
+            <a class="bouton principal" [href]="bandeAnnonce(film)" target="_blank" rel="noopener">▶ Bande-annonce</a>
+            <button (click)="ouvrir(film)">ⓘ Détails</button>
+            <button (click)="basculerFavori(film)" [class.actif]="estFavori(film)">
+              {{ estFavori(film) ? '✓ Dans ma liste' : '+ Ma liste' }}
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+
     <nav class="filtres">
       <button [class.actif]="!filtre()" (click)="filtre.set('')">Tous</button>
       @for (genre of genres(); track genre) {
@@ -78,6 +105,7 @@
                 <span class="badge">Nouveau</span>
               }
             }
+            <button class="ouvrir" (click)="ouvrir(film)" [attr.aria-label]="'Détails de ' + film.titre"></button>
             <div class="texte">
               <strong>{{ film.titre }}</strong>
               <small>{{ film.annee }}</small>
@@ -108,4 +136,35 @@
       endorsed or certified by TMDB.
     </footer>
   </main>
+
+  <dialog #boite class="fiche" (close)="fiche.set(null)" (click)="$event.target === boite && fermer()">
+    @if (fiche(); as film) {
+      <div class="contenu" [style.--teinte]="film.teinte">
+        <div class="pochette">
+          @if (film.affiche) {
+            <img [src]="film.affiche" [alt]="'Affiche de ' + film.titre" />
+          }
+        </div>
+        <div>
+          <h3>{{ film.titre }}</h3>
+          <p>{{ film.annee }}</p>
+          @if (film.note) {
+            <p class="note">★ {{ film.note }} / 5 <small>(utilisateurs MovieLens)</small></p>
+          }
+          <div class="etiquettes">
+            @for (genre of film.genres; track genre) {
+              <span>{{ genre }}</span>
+            }
+          </div>
+          <div class="boutons">
+            <a class="bouton principal" [href]="bandeAnnonce(film)" target="_blank" rel="noopener">▶ Bande-annonce</a>
+            <button (click)="basculerFavori(film)" [class.actif]="estFavori(film)">
+              {{ estFavori(film) ? '✓ Dans ma liste' : '+ Ma liste' }}
+            </button>
+            <button (click)="fermer()">Fermer</button>
+          </div>
+        </div>
+      </div>
+    }
+  </dialog>
 </div>

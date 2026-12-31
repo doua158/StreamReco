@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 interface FilmApi {
@@ -79,6 +79,15 @@ export class App {
     );
   });
   nouveaux = computed(() => this.films().filter((f) => f.nouveau).length);
+  // Le film n° 1 est mis en avant, sauf pendant une recherche ou un filtre.
+  vedette = computed(() =>
+    this.vue() === 'accueil' && !this.filtre() && !this.recherche().trim()
+      ? this.films()[0]
+      : undefined,
+  );
+
+  fiche = signal<Film | null>(null);
+  private boite = viewChild.required<ElementRef<HTMLDialogElement>>('boite');
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearInterval(this.minuteur));
@@ -119,6 +128,15 @@ export class App {
   bandeAnnonce(film: Film) {
     const texte = encodeURIComponent(`${film.titre} ${film.annee} bande annonce`);
     return `https://www.youtube.com/results?search_query=${texte}`;
+  }
+
+  ouvrir(film: Film) {
+    this.fiche.set(film);
+    this.boite().nativeElement.showModal();
+  }
+
+  fermer() {
+    this.boite().nativeElement.close();
   }
 
   auHasard() {

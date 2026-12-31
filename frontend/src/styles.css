@@ -72,6 +72,42 @@ h2 { border-left: 4px solid var(--rose); padding-left: 10px; font-size: 1.15rem;
   background: var(--rose); color: #fff; text-decoration: none;
 }
 footer { margin-top: 20px; color: var(--doux); font-size: 0.75rem; }
+h3 { margin: 6px 0; font-size: 2rem; }
+.vedette {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 24px;
+  min-height: 260px; margin-bottom: 18px; padding: 24px; border-radius: 18px; color: #fff;
+  background: linear-gradient(120deg, hsl(var(--teinte) 65% 40%), hsl(calc(var(--teinte) + 60) 60% 14%));
+}
+.vedette > div { position: relative; }
+.vedette button:not(.actif) { background: #0007; color: #fff; border-color: #fff5; }
+.vedette .fond {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: blur(24px) brightness(0.4); transform: scale(1.2);
+}
+.vedette .pochette { position: relative; width: 150px; border-radius: 12px; box-shadow: 0 8px 30px #000a; }
+.surtitre { color: #ffd24a; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; }
+.boutons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.bouton {
+  padding: 8px 14px; border-radius: 10px; border: 1px solid var(--rose); text-decoration: none;
+}
+.bouton.principal { background: var(--rose); color: #fff; }
+.ouvrir { position: absolute; inset: 0; background: transparent; border: 0; border-radius: 0; }
+.texte { pointer-events: none; }
+.fiche {
+  width: min(680px, 92vw); padding: 0; border: 1px solid var(--bord); border-radius: 18px;
+  background: var(--panneau); color: var(--texte);
+}
+.fiche::backdrop { background: #000b; }
+.contenu { display: flex; gap: 20px; padding: 20px; }
+.contenu .pochette {
+  width: 220px; flex: none; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden;
+  background: linear-gradient(160deg, hsl(var(--teinte) 65% 45%), hsl(calc(var(--teinte) + 60) 60% 18%));
+}
+.contenu .pochette img { width: 100%; height: 100%; object-fit: cover; }
+.contenu .etiquettes { padding: 0; }
+@media (max-width: 700px) {
+  .vedette .pochette, .contenu .pochette { display: none; }
+}
 @keyframes apparaitre { from { opacity: 0; transform: scale(0.9); } }
 @media (max-width: 700px) {
   .page { flex-direction: column; }
