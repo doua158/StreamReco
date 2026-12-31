@@ -14,6 +14,19 @@ services:
       MINIO_ROOT_PASSWORD: minioadmin   # local uniquement
     ports: ["9000:9000", "9001:9001"]
     volumes: ["lake:/data"]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: streamreco
+      POSTGRES_USER: streamreco
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U streamreco"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
   api:
     build:
       context: .
@@ -41,11 +54,21 @@ services:
     build: ./backend
     environment:
       FASTAPI_URL: http://api:8000
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/streamreco
+      SPRING_DATASOURCE_USERNAME: streamreco
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
     ports: ["8080:8080"]
-    depends_on: [api]
+    depends_on:
+      api:
+        condition: service_started
+      postgres:
+        condition: service_healthy
   web:
     build: ./frontend
     ports: ["4200:80"]
     depends_on: [backend]
 volumes:
   lake:
+  pgdata:

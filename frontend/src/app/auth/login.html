@@ -1,0 +1,44 @@
+<app-auth-shell titre="Connexion">
+  <form (ngSubmit)="valider()">
+    <label>
+      <span class="etiquette-champ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 7l9 6 9-6" />
+        </svg>
+        Email
+      </span>
+      <input type="email" required [value]="email()" (input)="email.set(champEmail.value)" #champEmail />
+    </label>
+    <label>
+      <span class="etiquette-champ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </svg>
+        Mot de passe
+      </span>
+      <input type="password" required [value]="motDePasse()" (input)="motDePasse.set(champMdp.value)" #champMdp />
+    </label>
+
+    @if (erreur()) {
+      <p class="erreur">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 9v4M12 17h.01M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+        </svg>
+        {{ erreur() }}
+      </p>
+    }
+
+    <button class="bouton principal" type="submit" [disabled]="envoi()">
+      {{ envoi() ? 'Connexion…' : 'Se connecter' }}
+    </button>
+  </form>
+
+  <div class="separateur"><span>ou</span></div>
+  <button type="button" class="bouton" [disabled]="envoi()" (click)="essayerDemo()">
+    ▶ Essayer la démo
+  </button>
+
+  <p>Pas de compte ? <a routerLink="/register">S'inscrire</a></p>
+</app-auth-shell>
