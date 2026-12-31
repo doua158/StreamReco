@@ -1,7 +1,7 @@
 services:
   redpanda:
     image: docker.redpanda.com/redpandadata/redpanda:v24.2.7
-    command: redpanda start --mode dev-container --smp 1 --memory 512M --kafka-addr 0.0.0.0:9092 --advertise-kafka-addr localhost:9092
+    command: redpanda start --mode dev-container --smp 1 --memory 512M --kafka-addr internal://0.0.0.0:29092,external://0.0.0.0:9092 --advertise-kafka-addr internal://redpanda:29092,external://localhost:9092
     ports: ["9092:9092"]
   redis:
     image: redis:7.4-alpine
@@ -26,6 +26,17 @@ services:
     volumes:
       - ./models:/srv/models:ro
       - ./ml-latest-small.zip:/srv/ml-latest-small.zip:ro
+  consumer:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    command: python -u -m app.consumer
+    environment:
+      KAFKA_SERVERS: redpanda:29092
+      REDIS_HOST: redis
+      MINIO_HOST: minio:9000
+    depends_on: [redpanda, redis, minio]
+    restart: unless-stopped
   backend:
     build: ./backend
     environment:

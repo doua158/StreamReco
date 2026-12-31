@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import time
 import uuid
 
@@ -13,11 +14,12 @@ BATCH = 500
 
 
 def main():
-    consumer = Consumer({"bootstrap.servers": "localhost:9092", "group.id": "bronze",
+    consumer = Consumer({"bootstrap.servers": os.getenv("KAFKA_SERVERS", "localhost:9092"),
+                         "group.id": "bronze",
                          "auto.offset.reset": "earliest", "enable.auto.commit": False})
     consumer.subscribe(["clicks"])
-    cache = redis.Redis(decode_responses=True)
-    lake = Minio("localhost:9000", "minioadmin", "minioadmin", secure=False)
+    cache = redis.Redis(host=os.getenv("REDIS_HOST", "localhost"), decode_responses=True)
+    lake = Minio(os.getenv("MINIO_HOST", "localhost:9000"), "minioadmin", "minioadmin", secure=False)
     if not lake.bucket_exists("bronze"):
         lake.make_bucket("bronze")
     batch, last = [], time.time()

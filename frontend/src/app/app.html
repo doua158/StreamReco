@@ -65,6 +65,19 @@
       </section>
     }
 
+    @if (vue() === 'accueil' && repartition().length) {
+      <section class="gouts">
+        <h2>Les genres de tes recommandations</h2>
+        @for (ligne of repartition(); track ligne.genre) {
+          <button class="ligne" (click)="filtre.set(ligne.genre)">
+            <span>{{ ligne.genre }}</span>
+            <span class="piste"><span [style.width.%]="ligne.pourcent"></span></span>
+            <span>{{ ligne.nombre }} / {{ films().length }}</span>
+          </button>
+        }
+      </section>
+    }
+
     <nav class="filtres">
       <button [class.actif]="!filtre()" (click)="filtre.set('')">Tous</button>
       @for (genre of genres(); track genre) {
@@ -83,10 +96,14 @@
     </h2>
 
     @if (erreur() && vue() === 'accueil') {
-      <p class="erreur">{{ erreur() }}</p>
+      <p class="erreur">{{ erreur() }} <button (click)="charger()">Réessayer</button></p>
     }
-    @if (chargement() && !films().length) {
-      <p>Chargement…</p>
+    @if (vue() === 'accueil' && chargement() && !films().length) {
+      <div class="grille" role="status" aria-label="Chargement">
+        @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+          <div class="fantome"></div>
+        }
+      </div>
     }
     @if (!visibles().length && !chargement() && !erreur()) {
       <p>Aucun film à afficher.</p>

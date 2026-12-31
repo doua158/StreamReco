@@ -86,6 +86,19 @@ export class App {
       : undefined,
   );
 
+  // Part de chaque genre parmi les films recommandés (les 5 premiers).
+  repartition = computed(() => {
+    const films = this.films();
+    const compte = new Map<string, number>();
+    for (const genre of films.flatMap((f) => f.genres)) {
+      compte.set(genre, (compte.get(genre) ?? 0) + 1);
+    }
+    return [...compte]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 5)
+      .map(([genre, nombre]) => ({ genre, nombre, pourcent: (100 * nombre) / films.length }));
+  });
+
   fiche = signal<Film | null>(null);
   private boite = viewChild.required<ElementRef<HTMLDialogElement>>('boite');
 

@@ -16,11 +16,10 @@ Prérequis : Docker Desktop et Python 3.12 ou 3.13.
 
     python -m venv .venv
     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    docker compose up -d redpanda redis minio
+    docker compose up -d --build redpanda redis minio consumer
 
-Collecte (environ 35 minutes), dans deux terminaux :
+Le consumer tourne dans Docker. Collecte (environ 35 minutes) :
 
-    .\.venv\Scripts\python.exe -m app.consumer
     .\.venv\Scripts\python.exe -m app.producer
 
 Quand le producer s'arrête, entraînement puis application :
@@ -32,7 +31,7 @@ Ouvrir http://localhost:4200.
 
 ## Démo temps réel
 
-Avec `app.consumer` lancé :
+Avec les services lancés :
 
     .\.venv\Scripts\python.exe -m app.demo 1 Sci-Fi
 
